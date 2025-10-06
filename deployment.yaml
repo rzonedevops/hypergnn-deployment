@@ -1,0 +1,28 @@
+version: '1.0'
+name: hypergnn-analysis-framework
+description: Advanced hypergraph dynamics for criminal case analysis
+
+services:
+  frontend:
+    type: static
+    path: ./frontend
+    build:
+      command: echo "Static site, no build required"
+    env:
+      - name: API_URL
+        value: ${BACKEND_URL}
+
+  backend:
+    type: python
+    path: ./backend
+    build:
+      command: pip install -r requirements.txt
+    start:
+      command: gunicorn wsgi:app --bind 0.0.0.0:$PORT
+    env:
+      - name: PORT
+        value: "8080"
+      - name: FLASK_ENV
+        value: "production"
+      - name: CORS_ORIGINS
+        value: "*"
